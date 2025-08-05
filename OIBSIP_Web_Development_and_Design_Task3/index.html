@@ -1,0 +1,175 @@
+<!-- Filename: OIBSIP_Web_Development_and_Design_Task3.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do App - OIBSIP Task 3</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .task-input {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    li {
+      background: #f9f9f9;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .task-text {
+      flex: 1;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    .actions button {
+      margin-left: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>To-Do List</h1>
+    <div class="task-input">
+      <input type="text" id="taskInput" placeholder="Enter a task">
+      <button onclick="addTask()">Add</button>
+    </div>
+
+    <h2>Pending Tasks</h2>
+    <ul id="pendingList"></ul>
+
+    <h2>Completed Tasks</h2>
+    <ul id="completedList"></ul>
+  </div>
+
+  <script>
+    let pendingTasks = [];
+    let completedTasks = [];
+
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const taskText = input.value.trim();
+      if (taskText !== "") {
+        pendingTasks.push({ text: taskText, time: new Date().toLocaleString() });
+        input.value = "";
+        renderLists();
+      }
+    }
+
+    function completeTask(index) {
+      const task = pendingTasks.splice(index, 1)[0];
+      task.completedAt = new Date().toLocaleString();
+      completedTasks.push(task);
+      renderLists();
+    }
+
+    function editTask(index, isCompleted) {
+      const newText = prompt("Edit task:", isCompleted ? completedTasks[index].text : pendingTasks[index].text);
+      if (newText !== null && newText.trim() !== "") {
+        if (isCompleted) {
+          completedTasks[index].text = newText;
+        } else {
+          pendingTasks[index].text = newText;
+        }
+        renderLists();
+      }
+    }
+
+    function deleteTask(index, isCompleted) {
+      if (isCompleted) {
+        completedTasks.splice(index, 1);
+      } else {
+        pendingTasks.splice(index, 1);
+      }
+      renderLists();
+    }
+
+    function renderLists() {
+      const pendingList = document.getElementById("pendingList");
+      const completedList = document.getElementById("completedList");
+      pendingList.innerHTML = "";
+      completedList.innerHTML = "";
+
+      pendingTasks.forEach((task, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <span class="task-text">${task.text} <small>(${task.time})</small></span>
+          <div class="actions">
+            <button onclick="completeTask(${index})">✔</button>
+            <button onclick="editTask(${index}, false)">✏</button>
+            <button onclick="deleteTask(${index}, false)">🗑</button>
+          </div>
+        `;
+        pendingList.appendChild(li);
+      });
+
+      completedTasks.forEach((task, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <span class="task-text completed">${task.text} <small>(Completed: ${task.completedAt})</small></span>
+          <div class="actions">
+            <button onclick="editTask(${index}, true)">✏</button>
+            <button onclick="deleteTask(${index}, true)">🗑</button>
+          </div>
+        `;
+        completedList.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>

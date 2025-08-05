@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator - OIBSIP Task 1</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #4d88c1;
+      font-family: sans-serif;
+    }
+
+    .calculator {
+      background-color: #e7f0fa;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .display {
+      background: #d6e7f2;
+      padding: 15px;
+      font-size: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      text-align: right;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 60px);
+      gap: 10px;
+    }
+
+    button {
+      padding: 20px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 10px;
+      background-color: #bcdfff;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #91c7f0;
+    }
+
+    .enter {
+      grid-column: span 2;
+      background-color: #3f77b3;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button onclick="append('(')">(</button>
+      <button onclick="append(')')">)</button>
+      <button onclick="getAns()">ans</button>
+      <button onclick="delChar()">del</button>
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button onclick="append('%')">%</button>
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button onclick="append('*')">x</button>
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button onclick="append('/')">÷</button>
+      <button onclick="append('.')">.</button>
+      <button onclick="append('0')">0</button>
+      <button onclick="append('+/-')">+/-</button>
+      <button onclick="append('+')">+</button>
+      <button onclick="clearDisplay()">clear</button>
+      <button onclick="append('-')">-</button>
+      <button class="enter" onclick="calculate()">ENTER</button>
+    </div>
+  </div>
+
+  <script>
+    let display = document.getElementById('display');
+    let lastAns = '';
+
+    function append(val) {
+      if (val === '+/-') {
+        let expr = display.innerText;
+        if (!isNaN(expr)) {
+          display.innerText = -parseFloat(expr);
+        }
+        return;
+      }
+      if (display.innerText === '0') display.innerText = '';
+      display.innerText += val;
+    }
+
+    function delChar() {
+      display.innerText = display.innerText.slice(0, -1);
+      if (display.innerText === '') display.innerText = '0';
+    }
+
+    function clearDisplay() {
+      display.innerText = '0';
+    }
+
+    function getAns() {
+      if (lastAns) display.innerText += lastAns;
+    }
+
+    function calculate() {
+      try {
+        let result = eval(display.innerText);
+        lastAns = result;
+        display.innerText = result;
+      } catch (err) {
+        display.innerText = 'Error';
+      }
+    }
+  </script>
+</body>
+</html>
